@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dart Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark"><span class="brand-dot"></span> Dart Counter by Forsti</div>
+      <div class="language-control">
+        <label class="language-label" for="languageSelect" id="languageLabel" data-i18n="languageLabel">Language</label>
+        <select id="languageSelect" aria-label="Language" data-i18n-aria="languageLabel">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+    </header>
+
+    <section id="setupPanel" class="setup-panel panel">
+      <p class="eyebrow" data-i18n="newGame">Neues Spiel</p>
+      <p class="intro" data-i18n="setupIntro">Wähle Startpunktestand, Out-Regel, Match-Format und die Namen.</p>
+
+      <div class="setup-grid">
+        <label class="field-label" for="gameMode"><span data-i18n="gameMode">Spielmodus</span>
+          <select id="gameMode">
+            <option value="301">301</option>
+            <option value="501" selected>501</option>
+            <option value="701">701</option>
+          </select>
+        </label>
+
+        <label class="field-label" for="outRule"><span data-i18n="outRule">Out-Regel</span>
+          <select id="outRule">
+            <option value="single">Single Out</option>
+            <option value="double" selected>Double Out</option>
+            <option value="master">Master Out</option>
+          </select>
+        </label>
+
+        <label class="field-label" for="matchSets"><span data-i18n="matchSets">Sets im Match</span>
+          <select id="matchSets">
+            <option value="1">1 Set</option>
+            <option value="3" selected>3 Sets</option>
+            <option value="5">5 Sets</option>
+            <option value="7">7 Sets</option>
+          </select>
+        </label>
+
+        <label class="field-label" for="legsPerSet"><span data-i18n="legsPerSet">Legs pro Set</span>
+          <select id="legsPerSet">
+            <option value="1">1 Leg</option>
+            <option value="3" selected>3 Legs</option>
+            <option value="5">5 Legs</option>
+            <option value="7">7 Legs</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="playerSetupList" class="player-setup-list" aria-label="Spieler hinzufügen oder entfernen" data-i18n-aria="playerSetupAria"></div>
+
+      <div class="player-setup-actions">
+        <button id="addPlayerButton" class="secondary-button" type="button" data-i18n="addPlayer">+ Spieler hinzufügen</button>
+      </div>
+
+      <button id="startGameButton" class="primary-button setup-action" type="button" data-i18n="startGame">Spiel starten</button>
+    </section>
+
+    <section id="gamePanel" class="hidden">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow" data-i18n="currentGame">Aktuelles Spiel</p>
+          <h2 id="matchInfo">501 · Double Out</h2>
+          <p id="turnStatus" class="match-info" data-i18n="gameCanStart">Das Spiel kann beginnen.</p>
+        </div>
+        <button id="newGameButton" class="secondary-button" type="button" data-i18n="newGameButton">Neues Spiel</button>
+      </header>
+
+      <div class="game-layout">
+        <section class="turn-panel panel">
+          <div class="turn-panel-header">
+            <div>
+              <p class="eyebrow" data-i18n="currentTurn">Aktuelle Aufnahme</p>
+              <h2 data-i18n="enterDart">Dart eingeben</h2>
+            </div>
+            <span id="turnCounter" class="turn-counter">0 / 3</span>
+          </div>
+
+          <p id="currentTurnPlayer" class="turn-player">Spieler 1 ist am Zug.</p>
+
+          <div class="input-methods" role="tablist" aria-label="Eingabemethode" data-i18n-aria="inputMethod">
+            <button id="numberModeButton" class="mode-button active" type="button" role="tab" aria-selected="true" data-i18n="numberFields">Zahlenfelder</button>
+            <button id="boardModeButton" class="mode-button" type="button" role="tab" aria-selected="false" data-i18n="dartboard">Dartscheibe</button>
+          </div>
+
+          <section id="numberInputPanel" class="input-panel" role="tabpanel">
+            <div class="multiplier-controls" aria-label="Dart-Multiplikator" data-i18n-aria="multiplier">
+              <span class="control-label" data-i18n="multiplier">Multiplikator</span>
+              <div class="multiplier-buttons" role="group" aria-label="Multiplikator auswählen" data-i18n-aria="selectMultiplier">
+                <button id="singleButton" class="multiplier-button active" type="button" data-multiplier="1" aria-pressed="true" data-i18n="single">Single</button>
+                <button id="doubleButton" class="multiplier-button" type="button" data-multiplier="2" aria-pressed="false" data-i18n="double">Double</button>
+                <button id="tripleButton" class="multiplier-button" type="button" data-multiplier="3" aria-pressed="false" data-i18n="triple">Triple</button>
+              </div>
+            </div>
+
+            <div class="number-grid" role="group" aria-label="Zahlen von 0 bis 20" data-i18n-aria="numbersAria">
+              <button class="number-button miss-number" type="button" data-number="0">0</button>
+              <button class="number-button" type="button" data-number="1">1</button>
+              <button class="number-button" type="button" data-number="2">2</button>
+              <button class="number-button" type="button" data-number="3">3</button>
+              <button class="number-button" type="button" data-number="4">4</button>
+              <button class="number-button" type="button" data-number="5">5</button>
+              <button class="number-button" type="button" data-number="6">6</button>
+              <button class="number-button" type="button" data-number="7">7</button>
+              <button class="number-button" type="button" data-number="8">8</button>
+              <button class="number-button" type="button" data-number="9">9</button>
+              <button class="number-button" type="button" data-number="10">10</button>
+              <button class="number-button" type="button" data-number="11">11</button>
+              <button class="number-button" type="button" data-number="12">12</button>
+              <button class="number-button" type="button" data-number="13">13</button>
+              <button class="number-button" type="button" data-number="14">14</button>
+              <button class="number-button" type="button" data-number="15">15</button>
+              <button class="number-button" type="button" data-number="16">16</button>
+              <button class="number-button" type="button" data-number="17">17</button>
+              <button class="number-button" type="button" data-number="18">18</button>
+              <button class="number-button" type="button" data-number="19">19</button>
+              <button class="number-button" type="button" data-number="20">20</button>
+            </div>
+
+            <p class="input-hint"><strong data-i18n="howTo">Bedienung:</strong> <span data-i18n="numberHint">Multiplikator auswählen und anschließend eine Zahl anklicken. Nach einem Double oder Triple springt die Auswahl automatisch auf Single zurück.</span></p>
+          </section>
+
+          <section id="boardInputPanel" class="input-panel hidden" role="tabpanel">
+            <div class="dartboard-wrap">
+              <svg id="dartboard" class="dartboard" viewBox="0 0 600 600" role="group" aria-label="Interaktive Dartscheibe" data-i18n-aria="interactiveDartboard"></svg>
+            </div>
+            <div class="board-actions">
+              <button id="missButton" class="secondary-button" type="button" data-i18n="miss">Fehlwurf (0)</button>
+            </div>
+            <p class="board-hint"><strong data-i18n="howTo">Bedienung:</strong> <span data-i18n="boardHint">Auf ein Segment tippen oder klicken. Die äußeren farbigen Ringe sind Double und Triple.</span></p>
+          </section>
+
+          <div class="turn-summary">
+            <p><span data-i18n="thrownDarts">Geworfene Darts</span><strong id="turnDarts">Noch kein Dart</strong></p>
+            <p id="turnSum" class="turn-sum">Aufnahme: 0 Punkte</p>
+          </div>
+
+          <div class="turn-actions">
+            <button id="endTurnButton" class="secondary-button" type="button" data-i18n="endTurn">Aufnahme beenden</button>
+          </div>
+
+          <section class="history-panel side-panel panel">
+            <div class="history-header">
+              <div>
+                <p class="eyebrow" data-i18n="history">Spielverlauf</p>
+                <h2 data-i18n="turns">Aufnahmen</h2>
+              </div>
+              <strong id="historyCount" class="history-count">0</strong>
+            </div>
+            <div id="legTabs" class="leg-tabs" role="tablist" aria-label="Legs auswählen" data-i18n-aria="legsAria"></div>
+            <ol id="turnHistory" class="turn-history"></ol>
+            <p id="historyEmpty" class="checkout-message" data-i18n="noTurn">Noch keine Aufnahme erfasst.</p>
+          </section>
+        </section>
+
+        <aside class="player-side">
+          <div id="scoreboard" class="scoreboard" aria-live="polite"></div>
+
+          <section id="checkoutPanel" class="side-panel checkout-panel panel">
+            <div class="checkout-header">
+              <div>
+                <p class="eyebrow" data-i18n="activePlayer">Aktiver Spieler</p>
+                <h2 data-i18n="checkout">Check-Out</h2>
+              </div>
+            </div>
+            <p id="checkoutMessage" class="checkout-message" data-i18n="noCheckout">Noch keine Check-Out-Kombination berechnet.</p>
+            <ol id="checkoutOptions" class="checkout-options"></ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <p id="status" class="status-bar" aria-live="polite" data-i18n="notStarted">Noch kein Spiel gestartet.</p>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
